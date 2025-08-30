@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Mouse gamer",
+    "description": "Mouse con luces RGB y 6400 DPI",
+    "price": 5000,
+    "stock": 10
+  },
+  {
+    "id": 2,
+    "title": "Teclado mecánico",
+    "description": "Switches red, retroiluminado",
+    "price": 9000,
+    "stock": 5
+  }
+]
