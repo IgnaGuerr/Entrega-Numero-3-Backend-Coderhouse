@@ -1,0 +1,31 @@
+<h1>Carrito {{cart._id}}</h1>
+<ul>
+  {{#each cart.products}}
+    <li>
+      <strong>{{this.product.title}}</strong> - cantidad: {{this.quantity}}
+      <form onsubmit="updateQty(event,'{{../cart._id}}','{{this.product._id}}')">
+        <input name="quantity" value="{{this.quantity}}">
+        <button>Actualizar</button>
+      </form>
+      <button onclick="removeProduct('{{../cart._id}}','{{this.product._id}}')">Eliminar</button>
+    </li>
+  {{/each}}
+</ul>
+
+<script>
+  async function removeProduct(cid, pid) {
+    await fetch(`/api/carts/${cid}/products/${pid}`, { method: "DELETE" });
+    location.reload();
+  }
+
+  async function updateQty(e, cid, pid) {
+    e.preventDefault();
+    const quantity = e.target.quantity.value;
+    await fetch(`/api/carts/${cid}/products/${pid}`, {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ quantity: Number(quantity) })
+    });
+    location.reload();
+  }
+</script>
